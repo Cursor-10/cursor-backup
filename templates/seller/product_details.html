@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/product_details.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="product-detail-page">
+    <div class="container py-5">
+        <div class="mb-4">
+            {% if request.user.is_authenticated and request.user.is_seller and request.user.seller == product.seller %}
+                <a href="{% url 'products:seller_product_list' %}" class="back-products-link">
+                    <i class="fa-solid fa-arrow-left me-2"></i>
+                    Back to Products
+                </a>
+            {% else %}
+                <a href="{% url 'products:product_list' %}" class="back-products-link">
+                    <i class="fa-solid fa-arrow-left me-2"></i>
+                    Back to Products
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="product-detail-wrapper">
+            <div class="row g-4 g-xl-5 align-items-start">
+                <div class="col-lg-6">
+                    <div class="product-gallery-card">
+                        <div class="main-image-shell">
+                            {% with main_image=product.images.all|first %}
+                                {% if main_image %}
+                                    <img id="mainProductImage"
+                                         src="{{ main_image.image.url }}"
+                                         alt="{{ product.name }}"
+                                         class="main-product-image">
+                                {% else %}
+                                    <div class="detail-placeholder">
+                                        <i class="fa-solid fa-image"></i>
+                                    </div>
+                                {% endif %}
+                            {% endwith %}
+                        </div>
+
+                        {% if product.images.exists %}
+                        <div class="thumbnail-gallery">
+                            {% for image in product.images.all %}
+                                <button type="button"
+                                        class="thumbnail-item {% if forloop.first %}active{% endif %}"
+                                        onclick="changeMainImage(this, '{{ image.image.url }}')">
+                                    <img src="{{ image.image.url }}" alt="{{ product.name }}">
+                                </button>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="product-info-panel">
+                        <div class="title-row">
+                            <div class="title-with-icon">
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h1 class="detail-product-title mb-0">
+        {{ product.name }}
+    </h1>
+
+    {% if request.user.is_authenticated and request.user.is_customer %}
+
+    <form method="POST"
+          action="{% url 'interactions:toggle_favorite' product.id %}">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                class="detail-heart-btn">
+
+            {% if product.id in favorite_product_ids %}
+                <i class="fa-solid fa-heart"></i>
+            {% else %}
+                <i class="fa-regular fa-heart"></i>
+            {% endif %}
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</div>                        
+                            </div>
+                        </div>
+
+                        {% if request.user.is_authenticated and request.user.is_seller and request.user.seller == product.seller %}
+                        <div class="seller-stat-grid">
+                            <div class="seller-stat-card">
+                                <span>Sales</span>
+                                <h5>{{ product.sold_quantity }}</h5>
+                            </div>
+                            <div class="seller-stat-card">
+                                <span>Reviews</span>
+                                <h5>⭐ {{ reviews.count }}</h5>
+                            </div>
+                            <div class="seller-stat-card">
+                                <span>Sales Rate</span>
+                                <h5>{{ product.sales_percentage }}</h5>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <div class="meta-stack">
+                            {% if product.category %}
+                                <span class="category-badge">{{ product.category.name }}</span>
+                            {% endif %}
+                        </div>
+                        <div>
+                            {% if not request.user.is_authenticated or request.user.is_customer %}
+                                <a href="{% url 'accounts:store_profile' product.seller.id %}" class="store-link">
+                                    <i class="fa-solid fa-store"></i>
+                                    {{ product.seller.store_name }}
+                                </a>
+                            {% endif %}
+                        </div>
+
+                        <div class="rating-row">
+                            <span class="rating-pill">
+                                <i class="fa-solid fa-star"></i>
+                                {{ product.average_rating|floatformat:1 }}
+                            </span>
+<span class="review-count">
+    {{ reviews.count }} Reviews
+</span>                        </div>
+
+                        <div class="description-card">
+                            <h5>Product Description</h5>
+                            {% if product.description %}
+                                <p>{{ product.description }}</p>
+                            {% else %}
+                                <p class="empty-description">No description available.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="pricing-panel">
+                            <div class="detail-price">₪{{ product.price }}</div>
+                            <div class="stock-row">
+                                {% if product.is_in_stock %}
+                                    <span class="detail-stock-badge in-stock">
+                                        <i class="fa-solid fa-check"></i>
+                                        In Stock
+                                    </span>
+                                    <span class="detail-quantity-text">Available: {{ product.quantity }}</span>
+                                {% else %}
+                                    <span class="detail-stock-badge out-stock">
+                                        <i class="fa-solid fa-xmark"></i>
+                                        Out of Stock
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        {% if not request.user.is_authenticated or request.user.is_customer %}
+                        <div class="quantity-row">
+                            {% comment %} <span class="quantity-label">Quantity</span> {% endcomment %}
+                            <div class="quantity-selector">
+                                <button type="button" class="qty-btn" onclick="decreaseQuantity()">−</button>
+                                <input type="number" id="quantityInput" class="quantity-input" value="1" min="1" readonly>
+                                <button type="button" class="qty-btn" onclick="increaseQuantity({{ product.quantity }})">+</button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="add-cart-btn" data-product-id="{{ product.id }}">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            Add To Cart
+                        </button>
+                        {% endif %}
+
+                        {% if request.user.is_authenticated and request.user.is_seller and request.user.seller == product.seller %}
+                        <div class="seller-actions">
+                            <a href="{% url 'products:product_update' product.slug %}" class="detail-icon-btn edit-btn">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                            </a>
+                            <form method="POST" action="{% url 'products:product_delete' product.slug %}">
+                                {% csrf_token %}
+                                <button type="submit" class="detail-icon-btn delete-btn">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <section class="reviews-section">
+                <div class="reviews-header-row">
+                    <h3>Customer Reviews</h3>
+                </div>
+
+                {% if request.user.is_authenticated and request.user.is_customer %}
+                    {% if can_review and not user_review %}
+                    <div class="review-form-card">
+                        <h5>Add Your Review</h5>
+                        <form method="POST" action="{% url 'interactions:add_review' product.id %}">
+                            {% csrf_token %}
+                            <div class="review-rating-input-group">
+                                <label class="form-label">Rating</label>
+                                <div class="interactive-stars">
+                                    {% for i in '12345' %}
+                                        <input type="radio" id="review-star-{{ i }}" name="rating" value="{{ i }}" required>
+                                        <label for="review-star-{{ i }}"><i class="fa-solid fa-star"></i></label>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Comment</label>
+                                <textarea name="comment" class="form-control" rows="4" placeholder="Write your review..."></textarea>
+                            </div>
+                            <button type="submit" class="submit-review-btn">Submit Review</button>
+                        </form>
+                    </div>
+                    {% elif user_review %}
+                    <div class="review-success-box">
+                        You already reviewed this product.
+                    </div>
+                    {% endif %}
+                {% endif %}
+
+                <div class="reviews-list">
+                    {% for review in reviews %}
+                    <article class="review-card">
+                        <div class="review-avatar">
+                            {% if review.customer.user.profile_image %}
+                                <img src="{{ review.customer.user.profile_image.url }}" alt="{{ review.customer.user.username }}">
+                            {% else %}
+                                <span>{{ review.customer.user.username|first|upper }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="review-body">
+                            <div class="review-top-row">
+                                <div>
+                                    <h6>{{ review.customer.user.username }}</h6>
+                                    <span>{{ review.created_at|date:"M d, Y" }}</span>
+                                </div>
+                                <div class="review-meta">
+                                    <span class="review-rating-pill">
+                                        <i class="fa-solid fa-star"></i>
+                                        {{ review.rating }}
+                                    </span>
+                                    {% if review.is_edited %}
+                                        <span class="edited-pill">Edited</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% if review.comment %}
+                                <p class="review-comment">{{ review.comment }}</p>
+                            {% endif %}
+                            {% if request.user.is_authenticated and request.user.is_customer and review.customer == request.user.customer %}
+                            <div class="review-actions">
+                                <a href="{% url 'interactions:edit_review' review.id %}" class="review-action-link edit-link">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                    Edit
+                                </a>
+                                <a href="{% url 'interactions:delete_review' review.id %}" class="review-action-link danger-link">
+                                    <i class="fa-solid fa-trash"></i>
+                                    Delete
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-reviews-box">
+                        <i class="fa-regular fa-comment-dots"></i>
+                        <h5>No Reviews Yet</h5>
+                        <p>Reviews will appear after customers purchase this product.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+</section>
+
+<script src="{% static 'js/product_detail.js' %}"></script>
+{% endblock %}

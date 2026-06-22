@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_card.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="products-page-section py-5">
+
+    <div class="container">
+
+        <!-- ================= HERO ================= -->
+        <div class="products-hero mb-5">
+
+            <div class="hero-content">
+
+                <div class="hero-text">
+
+                    <h1 class="hero-title">
+                        Our Products
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Explore authentic Palestinian handmade products from local
+                        sellers, artisans, and small businesses.
+                    </p>
+
+                </div>
+
+                <form method="GET"
+                      id="searchForm"
+                      class="hero-search-form">
+
+                    <div class="search-input-wrapper">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="text"
+                            name="search"
+                            id="productSearchInput"
+                            class="products-search-input"
+                            placeholder="Search handmade products..."
+                            value="{{ request.GET.search }}"
+                        >
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn custom-btn search-btn">
+
+                        Search
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- ================= CONTENT ================= -->
+        <div class="row g-4">
+
+            <!-- FILTERS -->
+            <div class="col-lg-3">
+
+                <div class="filter-card">
+
+                    <h4 class="filter-title">
+                        Filters
+                    </h4>
+
+                    <form method="GET" id="filterForm">
+
+                        <input
+                            type="hidden"
+                            name="search"
+                            value="{{ request.GET.search }}"
+                        >
+
+                        <!-- Categories -->
+                        <div class="filter-group">
+
+                            <label class="filter-label">
+                                Categories
+                            </label>
+
+                            <select name="category" class="form-select">
+
+                                <option value="">
+                                    All Categories
+                                </option>
+
+                                {% for category in form.fields.category.queryset %}
+
+                                <option
+                                    value="{{ category.id }}"
+                                    {% if request.GET.category == category.id|stringformat:"s" %}
+                                    selected
+                                    {% endif %}
+                                >
+                                    {{ category.name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Price -->
+                        <div class="filter-group">
+
+                            <label class="filter-label">
+                                Price Range
+                            </label>
+
+                            <div class="row g-2">
+
+                                <div class="col-6">
+
+                                    <input
+                                        type="number"
+                                        name="min_price"
+                                        class="form-control"
+                                        placeholder="Min"
+                                        value="{{ request.GET.min_price }}"
+                                    >
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <input
+                                        type="number"
+                                        name="max_price"
+                                        class="form-control"
+                                        placeholder="Max"
+                                        value="{{ request.GET.max_price }}"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Store -->
+                        <div class="filter-group">
+
+                            <label class="filter-label">
+                                Store
+                            </label>
+
+                            {{ form.seller }}
+
+                        </div>
+
+
+                        <!-- Rating -->
+                        <div class="filter-group">
+
+                            <label class="filter-label">
+                                Rating
+                            </label>
+
+                            <div class="rating-options">
+
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="5">
+                                    <span class="stars">★★★★★</span>
+                                </label>
+
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="4">
+                                    <span class="stars">★★★★☆</span>
+                                </label>
+
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="3">
+                                    <span class="stars">★★★☆☆</span>
+                                </label>
+
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="2">
+                                    <span class="stars">★★☆☆☆</span>
+                                </label>
+                                
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="1">
+                                    <span class="stars">★☆☆☆☆</span>
+                                </label>
+                            </div>
+
+                        </div>
+
+
+                        <!-- Sort -->
+                        <div class="filter-group">
+
+                            <label class="filter-label">
+                                Sort By
+                            </label>
+
+                            <select name="sort" class="form-select">
+
+                                <option value="newest">
+                                    Newest Arrivals
+                                </option>
+
+                                <option value="price_low">
+                                    Price Low → High
+                                </option>
+
+                                <option value="price_high">
+                                    Price High → Low
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="filter-actions">
+
+                            <button
+                                type="submit"
+                                class="btn custom-btn w-100">
+
+                                Apply Filters
+
+                            </button>
+
+                            <a
+                                href="{% url 'products:product_list' %}"
+                                class="btn clear-filter-btn w-100 mt-2">
+
+                                Clear Filters
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCTS -->
+            <div class="col-lg-9 products-content-area">
+
+                <div id="productsResults">
+
+                    {% include "guest/product_results.html" %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script src="{% static 'js/product_filter.js' %}"></script>
+
+{% endblock %}

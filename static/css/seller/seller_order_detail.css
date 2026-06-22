@@ -1,0 +1,317 @@
+.detail-card{
+    background: #fff;
+    padding: 20px;
+}
+
+.page-title{
+    font-size: 30px;
+    font-weight: 700;
+    color: #222;
+}
+
+.section-box{
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.section-box h4{
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Order Summary */
+
+.summary-grid{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 30px;
+}
+
+.summary-grid small{
+    color: #999;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.summary-grid p{
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Status */
+
+.status-badge{
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-badge.pending{
+    background: #fff3cd;
+    color: #b8860b;
+}
+
+.status-badge.accepted{
+    background: #d4edda;
+    color: #198754;
+}
+
+.status-badge.processing{
+    background: #ffe8a1;
+    color: #9a6700;
+}
+
+.status-badge.completed{
+    background: #d1e7ff;
+    color: #0d6efd;
+}
+
+/* Products */
+
+.product-row{
+    display: grid;
+    grid-template-columns: 80px 1fr 100px 120px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.product-image img{
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-name{
+    font-weight: 600;
+}
+
+.product-quantity{
+    text-align: center;
+}
+
+.product-price{
+    text-align: right;
+    font-weight: 700;
+}
+
+/* Total */
+
+.summary-row{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.total-row{
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #4f46e5;
+}
+
+/* Buttons */
+
+.custom-btn{
+    border: 1px solid #6366f1;
+    color: #6366f1;
+    background: white;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+.custom-btn:hover{
+    background: #6366f1;
+    color: white;
+}
+
+
+
+.order-summary{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.summary-column{
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+}
+
+.summary-title{
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.summary-text{
+    color: #374151;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.customer-link{
+    color: #6366f1;
+}
+
+.status-badge{
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-badge.pending{
+    background: #fff3cd;
+    color: #a16207;
+}
+
+.status-badge.processing{
+    background: #fde68a;
+    color: #92400e;
+}
+
+.status-badge.completed{
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-badge.cancelled{
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Section */
+
+.section-box{
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.section-title{
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 25px;
+}
+
+/* Order Summary */
+
+.order-summary{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+    padding-top: 10px;
+}
+
+.summary-item{
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-label{
+    font-size: 14px;
+    color: #9ca3af;
+    margin-bottom: 10px;
+}
+
+.summary-value{
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* Status Badge */
+
+.status-pill{
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Pending */
+.status-pill.pending{
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+/* Accepted */
+.status-pill.accepted{
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+/* Processing */
+.status-pill.processing{
+    background: #FEF3C7;
+    color: #B45309;
+}
+
+/* Completed */
+.status-pill.completed{
+    background: #DCFCE7;
+    color: #166534;
+}
+
+/* Cancelled */
+.status-pill.cancelled{
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Responsive */
+
+@media (max-width: 992px){
+
+    .order-summary{
+        grid-template-columns: repeat(2,1fr);
+        gap: 30px;
+    }
+
+}
+
+@media (max-width: 576px){
+
+    .order-summary{
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+
+
+

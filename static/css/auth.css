@@ -1,0 +1,30 @@
+.register-card,
+.login-card,
+.stat-card,
+.value-card {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= LOGIN ================= */
+
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.login-section {
+    background: #FAF7F2;
+}
+
+/* ================= REGISTER ================= */
+
+.register-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+.register-section {
+    background: #FAF7F2;
+}

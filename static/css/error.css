@@ -1,0 +1,43 @@
+/* ================= ERROR PAGE ================= */
+
+.error-section{
+    background:#FAF7F2;
+}
+
+.error-title{
+    color:var(--primary);
+}
+
+.error-number{
+    font-size:120px;
+    font-weight:bold;
+    color:var(--accent);
+}
+
+.error-text{
+    color:#666;
+}
+
+.error-buttons{
+    margin-top:20px;
+}
+
+/* buttons fix (important for no blue links) */
+
+.error-actions a{
+    text-decoration:none;
+}
+
+/* outline button */
+.btn-outline-custom{
+    border:2px solid var(--primary);
+    color:var(--primary);
+    border-radius:50px;
+    padding:10px 25px;
+    transition:0.3s;
+}
+
+.btn-outline-custom:hover{
+    background:var(--primary);
+    color:white;
+}

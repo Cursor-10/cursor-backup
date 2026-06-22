@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/home.css' %}">
+<link rel="stylesheet" href="{% static 'css/home_product_card.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="customer-home">
+    <!-- HERO -->
+    <section class="hero-section-custom">
+        <div class="container">
+            <div class="hero-content text-center">
+                <span class="hero-badge">Handcrafted marketplace</span>
+                <h1>
+                    Welcome back <span>{{ customer.user.first_name|default:customer.user.username }}</span>
+                </h1>
+                <p>
+                    Discover unique handmade products from trusted local stores.
+                </p>
+
+                <form method="get"
+                      action="{% url 'products:product_list' %}"
+                      class="hero-search-form">
+                    <div class="hero-search-box">
+                        <span class="hero-search-icon">
+                            <i class="fa-solid fa-search"></i>
+                        </span>
+                        <input type="text"
+                               name="search"
+                               class="form-control"
+                               placeholder="Search products, stores, or categories">
+                        <button type="submit" class="hero-search-btn">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <a href="{% url 'products:product_list' %}" class="hero-shop-btn">
+                    <i class="fa-solid fa-bag-shopping me-2"></i>
+                    Shop Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="home-section categories-section">
+        <div class="container">
+            <div class="section-header section-header-single">
+                <div>
+                    <span class="section-kicker">Browse</span>
+                    <h2 class="section-title">Categories</h2>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                {% for category in categories %}
+                <div class="col-6 col-md-4 col-lg-3 col-xl-2">
+                    <a href="{% url 'products:product_list' %}?category={{ category.id }}" class="category-link">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <h6 class="category-title">{{ category.name }}</h6>
+                            <small>{{ category.products.count }} products</small>
+                        </div>
+                    </a>
+                </div>
+                {% empty %}
+                <p class="empty-text">No categories available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="home-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Featured</span>
+                    <h2 class="section-title">Featured Products</h2>
+                </div>
+                <a href="{% url 'products:product_list' %}" class="view-all-link">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="row g-4 products-grid">
+                {% for product in featured_products %}
+                    {% include "includes/home_product_card.html" %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- TOP RATED PRODUCTS -->
+    <section class="home-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Most loved</span>
+                    <h2 class="section-title">Top Rated Products</h2>
+                </div>
+                <a href="{% url 'products:product_list' %}?sort=top_rated" class="view-all-link">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="row g-4 products-grid">
+                {% for product in top_rated_products %}
+                    {% include "includes/home_product_card.html" %}
+                {% empty %}
+                <p class="empty-text">No rated products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW ARRIVALS -->
+    <section class="home-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Fresh picks</span>
+                    <h2 class="section-title">New Arrivals</h2>
+                </div>
+                <a href="{% url 'products:product_list' %}" class="view-all-link">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="row g-4 products-grid">
+                {% for product in new_products %}
+                    {% include "includes/home_product_card.html" %}
+                {% empty %}
+                <p class="empty-text">No products available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED STORES -->
+    <section class="home-section featured-stores-section">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Popular sellers</span>
+                    <h2 class="section-title">Featured Stores</h2>
+                </div>
+                <a href="{% url 'accounts:store_list' %}" class="view-all-link">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="row g-4">
+                {% for store in featured_stores %}
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="store-card">
+<div class="store-image-wrap">
+
+    {% if seller.user.profile_image %}
+        <img src="{{ seller.user.profile_image }}"
+             alt="{{ store.store_name }}"
+             class="store-image">
+    {% else %}
+        <div class="store-icon-wrap">
+            <i class="fa-solid fa-store"></i>
+        </div>
+    {% endif %}
+
+</div>
+                        <h5>{{ store.store_name }}</h5>
+                        <a href="{% url 'accounts:store_profile' store.id %}" class="store-visit-btn">
+                            Visit Store
+                        </a>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="empty-text">No stores available.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+
+{% endblock %}

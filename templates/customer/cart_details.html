@@ -1,0 +1,306 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    {% comment %} <!-- Header -->
+    <div class="section-box mb-4 text-center">
+
+        <h1 class="page-title">
+            Shopping Cart
+        </h1>
+
+        <p class="text-muted mb-0">
+            {{ total_items }} item{{ total_items|pluralize }}
+        </p>
+
+    </div> {% endcomment %}
+
+
+<!-- Cart Header -->
+<div class="section-box mb-4">
+<div class="section-box mb-4 text-center">
+
+    <h1 class="page-title mb-3">
+        Shopping Cart
+    </h1>
+
+    <p class="text-muted mb-0">
+        Your order will be divided according to sellers.
+        Each seller is responsible for delivering their own products.
+    </p>
+
+</div>
+    <div class="row text-center">
+
+        <!-- Total Items -->
+        <div class="col-md-4 mb-3">
+            <div class="border rounded p-4 h-100">
+
+                <h6 class="text-muted mb-2">
+                    Total Items
+                </h6>
+
+                <h2 class="fw-bold text-success">
+                    {{ cart.total_items }}
+                </h2>
+
+            </div>
+        </div>
+
+
+        <!-- Payment Method -->
+        <div class="col-md-4 mb-3">
+            <div class="border rounded p-4 h-100">
+
+                <h6 class="text-muted mb-2">
+                    Payment Method
+                </h6>
+
+                <h5 class="fw-bold">
+                    Cash On Delivery
+                </h5>
+
+            </div>
+        </div>
+
+
+ <!-- Sellers Count -->
+<div class="col-md-4 mb-3">
+    <div class="border rounded p-4 h-100">
+
+        <h6 class="text-muted mb-2">
+            Sellers
+        </h6>
+
+        <h2 class="fw-bold text-primary">
+            {{ cart.sellers_count }}
+        </h2>
+
+    </div>
+</div>
+
+    </div>
+
+</div>
+
+
+    {% if items %}
+
+        <!-- Customer Cart -->
+
+            {% for group in seller_groups %}
+
+            <div class="section-box mb-4">
+
+                <!-- Seller Information -->
+                <div class="border-bottom pb-3 mb-4">
+
+                    <h4 class="mb-2">
+                        Store: {{ group.seller.store_name }}
+                    </h4>
+
+                    {% comment %} <p class="text-muted mb-1">
+                        Delivery Free: ₪{{ group.delivery_free }}
+                    </p>
+
+                    <p class="text-muted mb-0">
+                        Payment Method: Cash on Delivery
+                    </p> {% endcomment %}
+
+                </div>
+
+
+                <!-- Products -->
+                {% for item in group.items %}
+
+                <div class="row align-items-center mb-4">
+
+                    <!-- Product Image -->
+                    <div class="col-md-2">
+
+                        {% if item.product.main_image %}
+                        <img
+                            src="{{ item.product.main_image.image.url }}"
+                            class="img-fluid rounded"
+                            style="width:100px;height:100px;object-fit:cover;"
+                        >
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Product Name -->
+                    <div class="col-md-4">
+
+                        <h5 class="mb-0">
+                            {{ item.product.name }}
+                        </h5>
+
+                    </div>
+
+
+                    <!-- Quantity -->
+                    <div class="col-md-3">
+
+                        <div class="d-flex align-items-center gap-2">
+
+                            <form method="POST"
+                                  action="{% url 'orders:decrease_cart_item_quantity' item.product.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-secondary">
+                                    -
+                                </button>
+                            </form>
+
+                            <span class="fw-bold">
+                                {{ item.quantity }}
+                            </span>
+
+                            <form method="POST"
+                                  action="{% url 'orders:increase_cart_item_quantity' item.product.id %}">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-secondary">
+                                    +
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product Total -->
+                    <div class="col-md-2">
+
+                        <strong>
+                            ₪ {{ item.total_price }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Remove -->
+                    <div class="col-md-1">
+
+                        <form method="POST"
+                              action="{% url 'orders:remove_cart_item' item.product.id %}">
+
+                            {% csrf_token %}
+
+                            <button class="btn btn-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+
+                <!-- Seller Summary -->
+                <div class="border-top pt-3 text-end">
+
+                    <p class="mb-2">
+                        Products Total:
+                        <strong>₪ {{ group.subtotal }}</strong>
+                    </p>
+
+                    <p class="mb-2">
+                        Delivery:
+                        <strong>₪ {{ group.delivery_free }}</strong>
+                    </p>
+
+                    <h5>
+                        Seller Total:
+                        <strong>₪ {{ group.total }}</strong>
+                    </h5>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+
+            <!-- Final Order Summary -->
+            <div class="section-box">
+
+                <h3 class="mb-4">
+                    Order Summary
+                </h3>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Products Total</span>
+                    <strong>₪ {{ subtotal }}</strong>
+                </div>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Total Delivery Frees</span>
+                    <strong>₪ {{ delivery_total }}</strong>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between mb-4">
+
+                    <h4>Grand Total</h4>
+
+                    <h4>
+                        ₪ {{ grand_total }}
+                    </h4>
+
+                </div>
+
+
+ {% if request.user.is_authenticated and request.user.is_customer %}
+
+<form method="GET"
+      action="{% url 'orders:checkout' %}">
+
+    <button class="btn custom-btn">
+        Proceed to Checkout
+    </button>
+
+</form>
+
+{% else %}
+
+<a href="{% url 'accounts:login' %}"
+   class="btn custom-btn">
+
+    Login to Checkout
+
+</a>
+
+{% endif %}
+
+            </div>
+
+
+
+
+
+
+    {% else %}
+
+        <div class="section-box text-center">
+
+            <h4>Your cart is empty.</h4>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

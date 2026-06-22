@@ -1,0 +1,109 @@
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/guest/product_results.css' %}" />
+{% endblock %}
+
+<div class="row g-4 product-results-grid">
+    {% for product in products %}
+    <div class="col-md-6 col-xl-4">
+        <article class="product-card">
+            <div class="product-image-wrapper">
+                <a href="{% url 'products:product_detail' product.slug %}">
+                    {% if product.images.exists %}
+                    <img src="{{ product.images.first.image.url }}" class="product-image">
+                    {% else %}
+                    <img src="{% static 'images/no-image.png' %}" class="product-image">
+                    {% endif %}
+                </a>
+
+                {% if request.user.is_authenticated and request.user.is_customer %}
+                <form method="POST"
+                      action="{% url 'interactions:toggle_favorite' product.id %}"
+                      class="favorite-form">
+                    {% csrf_token %}
+                    {% comment %} <button
+                        type="submit"
+                        class="favorite-btn {% if product.id in favorite_product_ids %}active{% endif %}"
+                        aria-label="Toggle favorite">
+                        {% if product.id in favorite_product_ids %}
+                        <i class="fa-solid fa-heart"></i>
+                        {% else %}
+                        <i class="fa-regular fa-heart"></i>
+                        {% endif %}
+                    </button> {% endcomment %}
+                            <button type="submit"
+                class="detail-heart-btn">
+
+            {% if product.id in favorite_product_ids %}
+                <i class="fa-solid fa-heart"></i>
+            {% else %}
+                <i class="fa-regular fa-heart"></i>
+            {% endif %}
+
+        </button>
+                </form>
+                {% comment %} {% elif request.user.is_authenticated %}
+                <a href="{% url 'accounts:forbidden_error' %}" class="favorite-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </a>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="favorite-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </a> {% endcomment %}
+                {% endif %}
+
+                {% if product.is_in_stock %}
+                <span class="stock-hover-badge in-stock">In Stock</span>
+                {% else %}
+                <span class="stock-hover-badge out-stock">Out of Stock</span>
+                {% endif %}
+            </div>
+
+            <div class="product-card-body">
+                <div class="product-header">
+                    <h5 class="product-name">
+                        <a href="{% url 'products:product_detail' product.slug %}">{{ product.name }}</a>
+                    </h5>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>{{ product.average_rating|floatformat:1 }}</span>
+                    </div>
+                </div>
+
+                <div class="product-seller">
+                    <div class="seller-info">
+                        <i class="fa-solid fa-store"></i>
+                        <a href="{% url 'accounts:store_profile' product.seller.id %}" class="store-filter-link">
+                            {{ product.seller.store_name }}
+                        </a>
+                    </div>
+                </div>
+
+                <p class="product-price">₪ {{ product.price }}</p>
+
+                {% if product.is_in_stock %}
+                <button type="button" class="btn add-cart-btn w-100" data-product-id="{{ product.id }}">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Add to Cart
+                </button>
+                {% else %}
+                <button type="button" class="btn add-cart-btn w-100" disabled>
+                    <i class="fa-solid fa-ban"></i>
+                    Out of Stock
+                </button>
+                {% endif %}
+            </div>
+        </article>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="empty-products-box text-center">
+            <i class="fa-solid fa-box-open"></i>
+            <h4>No products found</h4>
+            <p>Try changing your filters or search keyword.</p>
+            <a href="{% url 'products:product_list' %}">View All Products</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>

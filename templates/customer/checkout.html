@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="section-box mb-4 text-center">
+
+        <div class="mb-3">
+            <i class="fa-solid fa-receipt fs-1 text-success"></i>
+        </div>
+
+        <h1 class="page-title">
+            Checkout
+        </h1>
+
+        <p class="text-muted mb-0">
+            Review your order before placing it.
+        </p>
+
+    </div>
+
+
+    <!-- Customer Information -->
+    <div class="section-box mb-4">
+
+        <h4 class="mb-3">
+            Customer Information
+        </h4>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Name:</strong><br>
+                {{ request.user.username }}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Email:</strong><br>
+                {{ request.user.email }}
+            </div>
+    <div class="col-md-4 mb-3">
+        <strong>Phone Number:</strong><br>
+
+        {% if request.user.phone_number %}
+            {{ request.user.phone_number }}
+        {% else %}
+            Not provided
+        {% endif %}
+
+    </div>
+        </div>
+
+    </div>
+
+
+    <!-- Payment Method -->
+    <div class="section-box mb-4">
+
+        <h4 class="mb-3">
+            Payment Method
+        </h4>
+
+        <div class="alert alert-light border mb-0">
+
+            <strong>Cash On Delivery</strong><br>
+
+            Payment will be collected when you receive your order.
+
+        </div>
+
+    </div>
+
+
+    <!-- Sellers -->
+    {% for group in seller_groups %}
+
+    <div class="section-box mb-4">
+
+        <h4 class="mb-4">
+
+            <i class="fa-solid fa-store text-primary"></i>
+
+            {{ group.seller.store_name }}
+
+        </h4>
+
+
+        {% for item in group.items %}
+
+        <div class="row align-items-center mb-3">
+
+            <div class="col-md-6">
+
+                <strong>{{ item.product.name }}</strong>
+
+                <div class="text-muted">
+                    Quantity: {{ item.quantity }}
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                {% comment %} ₪ {{ item.unit_price }} {% endcomment %}
+
+            </div>
+
+            <div class="col-md-3 text-end">
+
+                <strong>
+                    ₪ {{ item.total_price }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+
+        <hr>
+
+        <div class="d-flex justify-content-between">
+            <span>Products Total</span>
+
+            <strong>
+                ₪ {{ group.subtotal }}
+            </strong>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <span>Delivery Free</span>
+
+            <strong>
+                ₪ {{ group.delivery_free }}
+            </strong>
+        </div>
+
+        <div class="d-flex justify-content-between mt-2">
+
+            <span><strong>Seller Total</strong></span>
+
+            <strong>
+                ₪{{ group.total }}
+            </strong>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+
+    <!-- Order Summary -->
+    <div class="section-box">
+
+        <h4 class="mb-4">
+            Order Summary
+        </h4>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Subtotal</span>
+
+            <strong>
+                ₪ {{ subtotal }}
+            </strong>
+
+        </div>
+
+        <div class="d-flex justify-content-between mb-2">
+
+            <span>Total Delivery Frees</span>
+
+            <strong>
+                ₪ {{ delivery_total }}
+            </strong>
+
+        </div>
+
+        <hr>
+
+        <div class="d-flex justify-content-between mb-4">
+
+            <h4>Grand Total</h4>
+
+            <h4 class="text-success">
+                ₪{{ grand_total }}
+            </h4>
+
+        </div>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <button class="btn custom-btn w-100">
+
+                <i class="fa-solid fa-check"></i>
+
+                Place Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

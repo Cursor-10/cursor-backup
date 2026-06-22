@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}">
+
+    {% load static %}
+ 
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}" />
+
+ 
+    {% block extra_css %}
+    {% endblock %}
+ 
+    <title>AyadiShop</title>
+ 
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+ 
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+ 
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+ 
+    <!-- CSS -->
+            <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  </head>
+ {% block extra_js %}
+{% endblock %}
+  <body>
+    <!-- ================= NAVBAR ================= -->
+ 
+     {% include 'includes/navbar.html' %}
+ 
+    <!-- ================= MESSAGES ================= -->
+ 
+    <div class="container mt-3">
+      {% if messages %}
+      {% for message in messages %}
+ 
+      <div class="alert alert-{{ message.tags|default:'success' }} auto-hide-message">
+        {{ message }}
+      </div>
+ 
+      {% endfor %}
+      {% endif %}
+    </div>
+ 
+    <!-- ================= PAGE CONTENT ================= -->
+ 
+    {% block content %}
+    {% endblock %}
+ 
+    <!-- ================= FOOTER ================= -->
+ 
+    {% include 'includes/footer.html' %}
+ 
+    <!-- Bootstrap JS -->
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/cart.js' %}"></script>
+  <script src="{% static 'js/home.js' %}"></script>
+
+  </body>
+</html>
+ 

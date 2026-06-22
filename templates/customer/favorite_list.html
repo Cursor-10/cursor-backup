@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/products.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+<section class="favorites-page-section py-5">
+    <div class="container">
+
+        <!-- ================= PAGE HEADER ================= -->
+        <div class="favorites-header text-center mb-5">
+
+            <h1 class="section-title">
+                My Favorite Products
+            </h1>
+
+            <p class="favorites-subtitle mx-auto">
+                Here you can view and manage the products you saved to your favorites list.
+            </p>
+
+        </div>
+
+
+        <!-- ================= FAVORITES GRID ================= -->
+        <div class="row g-4">
+
+            {% for favorite in favorites %}
+
+            {% with product=favorite.product %}
+
+            <div class="col-md-6 col-lg-4 col-xl-3">
+
+                <div class="favorite-product-card">
+
+                    <!-- Image -->
+                    <div class="favorite-image-wrapper">
+
+                        <a href="{% url 'products:product_detail' product.slug %}">
+
+                            {% with main_image=product.images.all|first %}
+
+                                {% if main_image %}
+
+                                    <img src="{{ main_image.image.url }}"
+                                         alt="{{ product.name }}"
+                                         class="favorite-product-image" />
+
+                                {% else %}
+
+                                    <img src="{% static 'images/no-image.png' %}"
+                                         alt="No image"
+                                         class="favorite-product-image" />
+
+                                {% endif %}
+
+                            {% endwith %}
+
+                        </a>
+
+
+                        <!-- Remove Favorite -->
+                        <form method="POST"
+                              action="{% url 'interactions:toggle_favorite' product.id %}"
+                              class="remove-favorite-form">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="remove-favorite-btn"
+                                    aria-label="Remove from favorites"
+                                    title="Remove from favorites">
+
+                                <i class="fa-solid fa-heart"></i>
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- Stock Badge -->
+                        {% if product.is_in_stock %}
+
+                            <span class="favorite-stock-badge in-stock">
+                                In Stock
+                            </span>
+
+                        {% else %}
+
+                            <span class="favorite-stock-badge out-stock">
+                                Out of Stock
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Body -->
+                    <div class="favorite-card-body">
+
+                        <!-- Product Name -->
+                        <h5 class="favorite-product-title">
+
+                            <a href="{% url 'products:product_detail' product.slug %}">
+
+                                {{ product.name }}
+
+                            </a>
+
+                        </h5>
+
+
+                        <!-- Store -->
+                        <a href="{% url 'accounts:store_profile' product.seller.id %}"
+                           class="store-filter-link">
+
+                            {{ product.seller.store_name }}
+
+                        </a>
+
+
+                        <!-- Rating -->
+                        <div class="favorite-rating">
+
+                            <i class="fa-solid fa-star"></i>
+
+                            <span>
+
+                                {{ product.average_rating|floatformat:1 }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- Price -->
+                        <p class="favorite-price">
+
+                            ₪{{ product.price }}
+
+                        </p>
+
+
+                        <!-- Buttons -->
+                        <div class="favorite-actions">
+
+                            <a href="{% url 'products:product_detail' product.slug %}"
+                               class="btn favorite-view-btn">
+
+                                View Details
+
+                            </a>
+
+
+                            {% if product.is_in_stock %}
+
+                                <button type="button"
+                                        class="btn favorite-cart-btn add-cart-btn"
+                                        data-product-id="{{ product.id }}">
+
+                                    <i class="fa-solid fa-cart-shopping"></i>
+
+                                </button>
+
+                            {% else %}
+
+                                <button type="button"
+                                        class="btn favorite-cart-btn"
+                                        disabled>
+
+                                    <i class="fa-solid fa-ban"></i>
+
+                                </button>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endwith %}
+
+            {% empty %}
+
+            <div class="col-12">
+
+                <div class="empty-favorites-box text-center">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <h4>
+                        No favorite products yet
+                    </h4>
+
+                    <p>
+                        Start exploring products and click the heart icon to save items here.
+                    </p>
+
+                    <a href="{% url 'products:product_list' %}"
+                       class="btn custom-btn">
+
+                        Browse Products
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<script src="{% static 'js/cart.js' %}"></script>
+
+{% endblock %}

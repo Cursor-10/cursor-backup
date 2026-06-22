@@ -1,0 +1,239 @@
+/* ================= CARD ================= */
+
+.product-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 12px 30px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+    height:100%;
+}
+
+.product-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 18px 40px rgba(0,0,0,.08);
+}
+
+
+/* ================= IMAGE ================= */
+
+.card-image-box{
+
+    height:260px;
+
+    background:#faf7f2;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+}
+
+.card-product-image{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:contain;
+
+    padding:15px;
+}
+
+
+/* ================= BODY ================= */
+
+.card-body-custom{
+
+    padding:24px;
+}
+
+
+/* ================= CATEGORY ================= */
+
+.card-category{
+
+    color:#b08968;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+
+/* ================= TITLE ================= */
+
+.card-title-custom{
+
+    font-size:22px;
+
+    font-weight:800;
+
+    margin-bottom:15px;
+}
+
+.card-title-custom a{
+
+    color:#3d2b1f;
+
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.card-title-custom a:hover{
+
+    color:#8b5e3c;
+}
+
+
+/* ================= STORE ================= */
+
+.card-store-link{
+
+    color:#777;
+
+    text-decoration:none;
+
+    display:block;
+
+    margin-bottom:15px;
+
+    transition:.3s;
+}
+
+.card-store-link:hover{
+
+    color:#8b5e3c;
+}
+
+.card-store-link i{
+
+    color:#b08968;
+}
+
+
+/* ================= RATING ================= */
+
+.card-rating{
+
+    color:#f4c430;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+}
+
+
+/* ================= PRICE ================= */
+
+.card-price{
+
+    font-size:30px;
+
+    font-weight:900;
+
+    color:#8b5e3c;
+}
+
+
+/* ================= STOCK ================= */
+
+.stock-badge-card{
+
+    background:#d8f3dc;
+
+    color:#2d6a4f;
+
+    padding:8px 16px;
+
+    border-radius:50px;
+
+    display:inline-block;
+
+    margin-top:15px;
+
+    font-size:13px;
+
+    font-weight:700;
+}
+
+
+/* ================= OUT OF STOCK ================= */
+
+.stock-badge-card.out-stock{
+
+    background:#ffe5e5;
+
+    color:#b42318;
+}
+
+
+/* ================= BUTTONS ================= */
+
+.add-cart-btn{
+
+    background:
+    linear-gradient(
+        135deg,
+        #8b5e3c,
+        #6f451f
+    );
+
+    color:white;
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:14px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.add-cart-btn:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 12px 25px rgba(139,94,60,.25);
+
+    color:white;
+}
+
+
+/* ================= FAVORITE BUTTON ================= */
+
+.detail-heart-btn{
+
+    background:white;
+
+    color:#dc3545;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,.08);
+}
+
+.detail-heart-btn:hover{
+
+    background:#fff5f5;
+}

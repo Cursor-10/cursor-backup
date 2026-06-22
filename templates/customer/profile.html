@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="customer-profile-page">
+    <div class="container py-5">
+
+        <section class="profile-hero-card mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-3 text-center text-lg-start">
+                    {% if request.user.profile_image %}
+                        <img src="{{ request.user.profile_image.url }}"
+                             alt="{{ request.user.username }}"
+                             class="profile-avatar-large">
+                    {% else %}
+                        <div class="profile-avatar-placeholder">
+                            {{ request.user.username|first|upper }}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="profile-hero-content">
+                        <span class="profile-kicker">Account</span>
+                        <h1>{{ request.user.get_full_name|default:request.user.username }}</h1>
+                        <p class="profile-email">{{ request.user.email }}</p>
+                        <div class="profile-meta-row">
+                            {% if request.user.phone_number %}
+                                <span><i class="fa-solid fa-phone"></i> {{ request.user.phone_number }}</span>
+                            {% endif %}
+                            <span><i class="fa-solid fa-calendar-days"></i> Joined {{ request.user.date_joined|date:"d M Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 text-center text-lg-end">
+                    <a href="{% url 'accounts:edit_profile' %}" class="btn profile-edit-btn">
+                        <i class="fa-solid fa-user-pen me-2"></i>
+                        Edit Profile
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid mb-5">
+            <div class="stat-card">
+                <div class="stat-icon-wrap"><i class="fa-solid fa-box"></i></div>
+                <h2>{{ request.user.customer.orders.count }}</h2>
+                <p>Orders</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap accent"><i class="fa-solid fa-heart"></i></div>
+                <h2>{{ request.user.customer.favorites.count }}</h2>
+                <p>Favorites</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap warning"><i class="fa-solid fa-star"></i></div>
+                <h2>{{ request.user.customer.reviews.count }}</h2>
+                <p>Reviews</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrap success"><i class="fa-solid fa-calendar-days"></i></div>
+                <h2>{{ request.user.date_joined|date:"d M" }}</h2>
+                <p>Joined</p>
+            </div>
+        </section>
+
+        <section class="dashboard-card mb-5">
+            <div class="dashboard-card-header">
+                <div>
+                    <span class="section-kicker">Overview</span>
+                    <h3>Latest Order</h3>
+                </div>
+                <a href="{% url 'orders:customer_orders' %}" class="view-all-link">
+                    View All <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            {% if last_order %}
+            <div class="latest-order-body">
+                <div>
+                    <p class="order-label">Order Number</p>
+                    <h4>#{{ last_order.id }}</h4>
+                </div>
+                <div>
+                    <p class="order-label">Order Date</p>
+                    <h5>{{ last_order.created_at|date:"d F Y" }}</h5>
+                </div>
+                <div>
+                    <span class="status-badge status-{{ last_order.status }}">{{ last_order.get_status_display }}</span>
+                </div>
+                <div>
+                    <a href="{% url 'orders:customer_order_detail' last_order.id %}" class="btn view-order-btn">View Order</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="empty-order-box">
+                <i class="fa-solid fa-box-open"></i>
+                <h5>No Orders Yet</h5>
+                <p>Start shopping to see your order history here.</p>
+                <a href="{% url 'products:product_list' %}" class="btn profile-edit-btn">Browse Products</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="quick-actions-section">
+            <div class="dashboard-card-header mb-4">
+                <div>
+                    <span class="section-kicker">Quick access</span>
+                    <h3>Quick Actions</h3>
+                </div>
+            </div>
+
+            <div class="quick-actions-grid">
+                <a href="{% url 'accounts:edit_profile' %}" class="action-card">
+                    <div class="action-icon"><i class="fa-solid fa-user-pen"></i></div>
+                    <h5>Edit Profile</h5>
+                    <p>Update your account details and password.</p>
+                </a>
+                <a href="{% url 'interactions:my_reviews' %}" class="action-card">
+                    <div class="action-icon"><i class="fa-solid fa-star"></i></div>
+                    <h5>My Reviews</h5>
+                    <p>View and manage your reviews.</p>
+                </a>
+                <a href="{% url 'interactions:favorite_list' %}" class="action-card">
+                    <div class="action-icon"><i class="fa-solid fa-heart"></i></div>
+                    <h5>Favorites</h5>
+                    <p>See the products you saved earlier.</p>
+                </a>
+                <a href="{% url 'orders:customer_orders' %}" class="action-card">
+                    <div class="action-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+                    <h5>Orders</h5>
+                    <p>Track your purchases and order status.</p>
+                </a>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

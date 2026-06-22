@@ -1,0 +1,236 @@
+/* ================= BASE ================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Cairo', sans-serif;
+}
+
+body{
+    background:var(--cream);
+    color:var(--text);
+}
+
+/* ================= LAYOUT ================= */
+.layout{
+    display:flex;
+}
+
+/* ================= SIDEBAR (SOFT / HAFET STYLE) ================= */
+.sidebar{
+    width:250px;
+    height:100vh;
+    position:fixed;
+    overflow-y:auto;
+
+    /* 🔥 softer green */
+    background: linear-gradient(
+        180deg,
+        var(--primary),
+        var(--primary-dark)
+    );
+
+    padding:25px;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+}
+
+.sidebar .logo h2{
+    color:white;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px 15px;
+    margin-bottom:10px;
+    border-radius:12px;
+    color:#eaeaea;
+    font-weight:600;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.12);
+    transform:translateX(6px);
+    transition: all .3s ease;
+}
+
+/* ================= MAIN ================= */
+.main{
+    margin-left:250px;
+    width:100%;
+    padding:20px;
+}
+
+/* ================= TOPBAR ================= */
+.topbar{
+    background:white;
+    padding:15px 20px;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-left:6px solid var(--accent);
+    margin-bottom:20px;
+}
+
+/* ================= STATS ================= */
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:20px;
+}
+
+/* .stat-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    border-top:4px solid var(--primary);
+} */
+.stat-card{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+.stat-card h3{
+    font-size:30px;
+    color:var(--primary-dark);
+}
+
+.stat-card p{
+    color:#777;
+}
+
+.stat-card:nth-child(4){
+    border-top:4px solid var(--accent);
+}
+
+/* ================= GRID ================= */
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:15px;
+}
+
+/* ================= BOX ================= */
+.box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* ================= TABLE ================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:var(--light);
+    padding:12px;
+     text-align:left;
+}
+td{
+    padding:12px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+
+}
+tr:hover{
+    background:#fafafa;
+}
+/* ================= CHART ================= */
+.chart-placeholder{
+    height:220px;
+    background:var(--light);
+    border-radius:20px;
+    border:2px dashed var(--primary-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+
+.actions{
+    display:flex;
+    gap:20px;
+    font-size:20px;
+    color:var(--primary-dark);
+}
+
+.actions i{
+    cursor:pointer;
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width:992px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media (max-width:768px){
+
+    .layout{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+}
+
+
+
+
+
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    text-decoration:none;
+    transition:all .3s ease;
+}
+
+.sidebar a.active{
+    background:rgba(255,255,255,0.15);
+}
+
+.actions{
+    display:flex;
+    gap:20px;
+}
+
+.action-icon{
+    cursor:pointer;
+    font-size:18px;
+}

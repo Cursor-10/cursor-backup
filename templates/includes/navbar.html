@@ -1,0 +1,169 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-3">
+ 
+    <div class="container">
+ 
+        <a class="navbar-brand logo-text fw-bold"
+            href="{% url 'accounts:home' %}">
+            AyadiShop
+        </a>
+ 
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+ 
+            <span class="navbar-toggler-icon"></span>
+ 
+        </button>
+ 
+        <div class="collapse navbar-collapse" id="navbarNav">
+ 
+            <ul class="navbar-nav mx-auto gap-lg-3">
+ 
+                {% if not request.user.is_authenticated %}
+ 
+                    <!-- Guest -->
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:home' %}">
+                            Home
+                        </a>
+                    </li>
+
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'accounts:home' %}#about">
+        About
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'accounts:home' %}#values">
+        Values
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'accounts:home' %}#contact">
+        Contact
+    </a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link" href="{% url 'products:product_list' %}">
+        Products
+    </a>
+</li>
+ 
+ 
+
+ 
+                {% elif request.user.is_customer %}
+ 
+                    <!-- Customer -->
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:customer_home' %}">
+                            Home
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'products:product_list' %}">
+                            Products
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'orders:customer_orders' %}">
+                            My Orders
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:customer_profile' %}">
+                            Profile
+                        </a>
+                    </li>
+ 
+                {% elif request.user.is_seller %}
+ 
+                    <!-- Seller -->
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:seller_dashboard' %}">
+                            Dashboard
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'products:seller_product_list' %}">
+                            Products
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'orders:seller_orders' %}">
+                            Orders
+                        </a>
+                    </li>
+ 
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'accounts:seller_profile' %}">
+                            Profile
+                        </a>
+                    </li>
+ 
+                {% endif %}
+ 
+            </ul>
+ 
+            <div class="d-flex align-items-center gap-4">
+ 
+                    {% if not request.user.is_authenticated or request.user.is_customer %}
+
+                        {% if request.user.is_authenticated %}
+                        <a class="nav-link" href="{% url 'interactions:favorite_list' %}">
+                            <i class="fa-regular fa-heart nav-icon"></i>
+                        </a>
+                        {% endif %}
+<a class="nav-link position-relative"
+   href="{% url 'orders:cart_detail' %}">
+
+    <i class="fa-solid fa-cart-shopping nav-icon"></i>
+
+    {% if cart_count > 0 %}
+        <span class="cart-badge">
+            {{ cart_count }}
+        </span>
+    {% endif %}
+
+</a>
+
+                    {% endif %}
+ 
+                {% if request.user.is_authenticated %}
+ 
+                    <a href="{% url 'accounts:logout' %}"
+                       class="btn custom-btn">
+                        Logout
+                    </a>
+ 
+                {% else %}
+ 
+                    <a href="{% url 'accounts:login' %}"
+                       class="btn custom-btn">
+                        Login
+                    </a>
+ 
+                {% endif %}
+ 
+            </div>
+ 
+        </div>
+ 
+    </div>
+ 
+</nav>
+ 

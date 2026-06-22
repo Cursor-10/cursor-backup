@@ -1,0 +1,248 @@
+/* ================= HERO ================= */
+ 
+.hero-title{
+    font-size:60px;
+    color:var(--primary);
+}
+ 
+.hero-text{
+    color:#666;
+}
+ 
+/* ================= STATS ================= */
+ 
+.stat-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+}
+ 
+.stat-card i{
+    color:var(--accent);
+}
+ 
+/* ================= TITLES ================= */
+ 
+.section-title{
+    font-size:40px;
+    color:var(--primary);
+}
+ 
+/* ================= VALUES ================= */
+ 
+.value-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+}
+ 
+.value-card i{
+    color:var(--accent);
+}
+ 
+/* ================= CONTACT ================= */
+ 
+.contact-form .form-control{
+    background:#F7F3EE;
+}
+ 
+ .home-section{
+    margin-top:70px;
+}
+
+.section-header{
+    margin-bottom:30px;
+}
+
+.section-header h2{
+    font-size:30px;
+    font-weight:700;
+}
+
+.category-card{
+    background: white;
+    border-radius: 20px;
+    padding: 25px 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    transition: .3s;
+    height: 100%;
+}
+
+.category-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+.category-icon{
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: #f5f7fa;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 28px;
+    color: #0d6efd;
+}
+
+.category-title{
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.section-badge{
+    background:#f3f3f3;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    color:#666;
+}
+
+.view-all-btn{
+    text-decoration:none;
+    font-weight:600;
+    color:#111;
+}
+
+.view-all-btn:hover{
+    color:#0d6efd;
+}
+
+
+/* ================= CONTACT SECTION ================= */
+
+#contact{
+    background: #f8f9fa;
+}
+
+.contact-badge{
+    display: inline-block;
+    background: #eef3f8;
+    color: #5b7c99;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.contact-subtitle{
+    color: #6c757d;
+    max-width: 550px;
+    margin: auto;
+}
+
+
+/* LEFT CARD */
+
+.contact-info-card{
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    height: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+.contact-info-card h3{
+    color: #2f3d4a;
+    font-weight: 700;
+}
+
+
+/* CONTACT ITEMS */
+
+.contact-item{
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.contact-icon{
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    background: #eef3f8;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #5b7c99;
+    font-size: 1.2rem;
+}
+
+.contact-item h6{
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: #2f3d4a;
+}
+
+.contact-item p{
+    margin: 0;
+    color: #6c757d;
+}
+
+
+/* RIGHT CARD */
+
+.contact-form-card{
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    height: 100%;
+    box-shadow: 0 8px 30px rgba(0,0,0,.05);
+}
+
+
+/* INPUTS */
+
+.contact-form-card input,
+.contact-form-card textarea{
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    padding: 14px 18px;
+    transition: .3s;
+}
+
+.contact-form-card input:focus,
+.contact-form-card textarea:focus{
+    border-color: #5b7c99;
+    box-shadow: none;
+}
+
+.contact-form-card textarea{
+    min-height: 160px;
+    resize: none;
+}
+
+
+/* SUCCESS MESSAGE */
+
+.auto-hide-message{
+    border-radius: 16px;
+    border: none;
+}
+
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .contact-info-card,
+    .contact-form-card{
+        padding: 25px;
+    }
+
+}

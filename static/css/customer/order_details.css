@@ -1,0 +1,422 @@
+/* =====================================
+   AYADISHOP ORDER DETAILS
+===================================== */
+
+:root{
+
+    --primary:#8b5e3c;
+    --primary-dark:#6f451f;
+    --secondary:#b08968;
+
+    --bg:#f8f6f2;
+    --bg-soft:#f3efe8;
+
+    --text:#3d2b1f;
+    --text-light:#777;
+
+    --border:#e5ddd2;
+
+    --success:#27ae60;
+    --success-bg:#eaf8ef;
+
+    --warning:#e89b18;
+    --warning-bg:#fff4e5;
+
+    --danger:#e74c3c;
+    --danger-bg:#fdecec;
+}
+
+/* =====================================
+   PAGE
+===================================== */
+
+body{
+    background:linear-gradient(
+        180deg,
+        #f8f6f2 0%,
+        #f3efe8 100%
+    );
+}
+
+.container{
+    max-width:1200px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.page-header{
+    margin-bottom:40px;
+}
+
+.back-link{
+
+    text-decoration:none;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.back-link:hover{
+    color:var(--primary-dark);
+}
+
+.page-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+    margin-bottom:10px;
+}
+
+/* =====================================
+   SECTION BOX
+===================================== */
+
+.section-box{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:30px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.05);
+
+    border:none;
+}
+
+.section-title{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+    margin-bottom:25px;
+}
+
+/* =====================================
+   ORDER SUMMARY
+===================================== */
+
+.order-summary{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+}
+
+.summary-item{
+
+    background:#faf7f2;
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    padding:18px;
+}
+
+.summary-label{
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+    margin-bottom:8px;
+}
+
+.summary-value{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:var(--text);
+}
+
+/* =====================================
+   STATUS
+===================================== */
+
+.status-pill{
+
+    display:inline-block;
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.status-pill.pending{
+    background:var(--warning-bg);
+    color:var(--warning);
+}
+
+.status-pill.accepted{
+    background:#edf5ff;
+    color:#3d7df7;
+}
+
+.status-pill.processing{
+    background:#eaf8fb;
+    color:#16a3b7;
+}
+
+.status-pill.completed{
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.status-pill.cancelled{
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+/* =====================================
+   SELLER
+===================================== */
+
+.seller-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid var(--border);
+}
+
+.seller-header i{
+
+    color:var(--primary);
+
+    margin-right:10px;
+}
+
+.product-link{
+
+    text-decoration:none;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.product-link:hover{
+
+    color:var(--primary-dark);
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.table{
+
+    margin-bottom:0;
+}
+
+.table thead th{
+
+    border:none;
+
+    background:#faf7f2;
+
+    color:var(--text);
+
+    font-weight:700;
+
+    padding:15px;
+}
+
+.table tbody td{
+
+    padding:18px 15px;
+
+    vertical-align:middle;
+
+    border-color:#f1ece5;
+}
+
+.table tbody tr:hover{
+
+    background:#fcfbf8;
+}
+
+/* =====================================
+   PRODUCT
+===================================== */
+
+.product-cell{
+
+    min-width:180px;
+}
+
+.product-img{
+
+    width:70px;
+
+    height:70px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+
+    border:2px solid #f2ece5;
+
+    transition:.3s;
+}
+
+.product-img:hover{
+
+    transform:scale(1.05);
+}
+
+.product-name{
+
+    display:block;
+
+    margin-bottom:5px;
+
+    font-size:16px;
+}
+
+.product-category{
+
+    color:var(--text-light);
+
+    font-size:14px;
+}
+
+.product-quantity{
+
+    color:var(--text);
+
+    font-weight:600;
+}
+
+/* =====================================
+   TOTALS
+===================================== */
+
+.totals-box{
+
+    background:#faf7f2;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    border:1px solid var(--border);
+}
+
+.summary-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:12px 0;
+}
+
+.summary-row:not(:last-child){
+
+    border-bottom:1px solid #eee;
+}
+
+.total-row{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:var(--primary);
+}
+
+/* =====================================
+   FINAL TOTAL
+===================================== */
+
+.section-box .total-row{
+
+    font-size:24px;
+}
+
+/* =====================================
+   ACTION BUTTON
+===================================== */
+
+.btn-danger{
+
+    background:var(--danger);
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:14px 25px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn-danger:hover{
+
+    transform:translateY(-2px);
+
+    background:#d63d30;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:768px){
+
+    .page-title{
+        font-size:30px;
+    }
+
+    .section-box{
+        padding:20px;
+    }
+
+    .order-summary{
+        grid-template-columns:1fr;
+    }
+
+    .table{
+        min-width:700px;
+    }
+
+    .product-img{
+        width:60px;
+        height:60px;
+    }
+}

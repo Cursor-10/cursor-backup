@@ -1,0 +1,95 @@
+.page-title{
+    color:var(--primary);
+    font-weight:700;
+}
+
+.history-table-wrapper{
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,.05);
+}
+
+.history-table{
+    margin:0;
+}
+
+.history-table thead th{
+    color:var(--primary);
+    font-weight:700;
+    border:none;
+    padding:18px;
+}
+
+.history-table tbody td{
+    padding:20px 18px;
+    vertical-align:middle;
+}
+
+.history-table tbody tr{
+    border-bottom:1px solid #eee;
+}
+
+.history-table tbody tr:hover{
+    background:#faf7f2;
+}
+
+.customer-cell{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.customer-avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:var(--primary);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+}
+
+.view-btn{
+    background:var(--accent);
+    color:white;
+    padding:8px 18px;
+    border-radius:30px;
+}
+
+.view-btn:hover{
+    background:#701B28;
+    color:white;
+}
+
+.status-badge{
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.completed{
+    background:#D4EDDA;
+    color:#155724;
+}
+
+.cancelled{
+    background:#F8D7DA;
+    color:#721C24;
+}
+
+.empty-history{
+    background:white;
+    padding:80px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.empty-history i{
+    font-size:70px;
+    color:var(--accent);
+    margin-bottom:20px;
+}

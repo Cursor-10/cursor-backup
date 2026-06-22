@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/guest/store_profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/product_results.css' %}">
+<link rel="stylesheet" href="{% static 'css/products.css' %}">
+{% comment %} <link rel="stylesheet" href="{% static 'css/product_card.css' %}"> {% endcomment %}
+
+{% endblock %}
+
+{% block content %}
+<div class="store-profile-page">
+    <div class="container py-5">
+
+        <!-- ================= STORE HEADER ================= -->
+        <section class="store-hero-card mb-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-4 text-center text-lg-start">
+                    {% if seller.user.profile_image %}
+                        <img src="{{ seller.user.profile_image.url }}"
+                             alt="{{ seller.store_name }}"
+                             class="store-hero-image">
+                    {% else %}
+                        <img src="{% static 'images/default-store.png' %}"
+                             alt="{{ seller.store_name }}"
+                             class="store-hero-image">
+                    {% endif %}
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="store-hero-content">
+                        <span class="store-badge">Featured Store</span>
+                        <h1>{{ seller.store_name }}</h1>
+                        <p class="store-owner-text">by {{ seller.user.get_full_name|default:seller.user.username }}</p>
+
+                        <div class="store-rating-summary">
+                            {% comment %} <span class="stars">
+                                {% for i in '12345' %}
+                                    <i class="fa-solid fa-star"></i>
+                                {% endfor %}
+                            </span> {% endcomment %}
+                            <i class="fa-solid fa-star"></i>
+                            <span class="rating-value">{{ avg_rating|floatformat:1 }}</span>
+                            <span class="reviews-count">({{ total_reviews }} reviews)</span>
+                        </div>
+
+                        <div class="store-meta-row">
+                            <span><i class="fa-solid fa-tag"></i> {{ seller.get_business_type_display }}</span>
+                            {% comment %} <span><i class="fa-solid fa-calendar-days"></i> Joined {{ seller.created_at|date:"F Y" }}</span> {% endcomment %}
+                        </div>
+
+                        {% if seller.store_description %}
+                            <p class="store-description">{{ seller.store_description }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STATISTICS ================= -->
+        <section class="stats-section mb-5">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap"><i class="fa-solid fa-box"></i></div>
+                        <h3>{{ products.count }}</h3>
+                        <p>Products</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap accent"><i class="fa-solid fa-star"></i></div>
+                        <h3>{{ avg_rating|floatformat:1 }}</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrap success"><i class="fa-solid fa-comments"></i></div>
+                        <h3>{{ total_reviews }}</h3>
+                        <p>Reviews</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PRODUCTS ================= -->
+        {% comment %} <section class="store-section mb-5">
+            <div class="section-header section-header-single mb-4">
+                <div>
+                    <span class="section-kicker">Collection</span>
+                    <h2 class="section-title">Store Products</h2>
+                </div>
+            </div>
+
+            <div class="row g-4 products-grid">
+                {% for product in products %}
+                    {% include "includes/home_product_card.html" %}
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-state-box">
+                            <i class="fa-solid fa-box-open"></i>
+                            <p>No products available.</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </section> {% endcomment %}
+<section class="store-section mb-5">
+    {% include "guest/product_results.html" %}
+    </section>
+        <!-- ================= ADD / UPDATE REVIEW ================= -->
+        {% if request.user.is_authenticated and request.user.is_customer and can_review %}
+        <section class="store-section review-form-section mb-5">
+            <div class="section-header section-header-single mb-4">
+                <div>
+                    <span class="section-kicker">Your feedback</span>
+                    <h2 class="section-title">
+                        {% if my_review %}Update Your Rating{% else %}Rate This Store{% endif %}
+                    </h2>
+                </div>
+            </div>
+
+            <div class="review-form-card">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="rating-stars mb-4">
+                        <input type="radio" id="star5" name="rating" value="5" {% if my_review and my_review.rating == 5 %}checked{% endif %}>
+                        <label for="star5"><i class="fa-solid fa-star"></i></label>
+
+                        <input type="radio" id="star4" name="rating" value="4" {% if my_review and my_review.rating == 4 %}checked{% endif %}>
+                        <label for="star4"><i class="fa-solid fa-star"></i></label>
+
+                        <input type="radio" id="star3" name="rating" value="3" {% if my_review and my_review.rating == 3 %}checked{% endif %}>
+                        <label for="star3"><i class="fa-solid fa-star"></i></label>
+
+                        <input type="radio" id="star2" name="rating" value="2" {% if my_review and my_review.rating == 2 %}checked{% endif %}>
+                        <label for="star2"><i class="fa-solid fa-star"></i></label>
+
+                        <input type="radio" id="star1" name="rating" value="1" {% if my_review and my_review.rating == 1 %}checked{% endif %}>
+                        <label for="star1"><i class="fa-solid fa-star"></i></label>
+                    </div>
+                    <button type="submit" class="btn review-submit-btn">
+                        {% if my_review %}Update Rating{% else %}Submit Rating{% endif %}
+                    </button>
+                </form>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ================= STORE REVIEWS ================= -->
+        <section class="store-section">
+            <div class="section-header section-header-single mb-4">
+                <div>
+                    <span class="section-kicker">Testimonials</span>
+                    <h2 class="section-title">Customer Ratings</h2>
+                </div>
+            </div>
+
+            <div class="review-list">
+                {% for review in reviews %}
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <div class="review-user">
+                            {% if review.customer.user.profile_image %}
+                                <img src="{{ review.customer.user.profile_image.url }}" alt="{{ review.customer.user.username }}">
+                            {% else %}
+                                <img src="{% static 'images/default-avatar.png' %}" alt="{{ review.customer.user.username }}">
+                            {% endif %}
+                            <div>
+                                <h6>{{ review.customer.user.username }}</h6>
+                                <div class="review-stars-readonly">
+                                    {% for i in '12345' %}
+                                        <i class="{% if forloop.counter <= review.rating %}fa-solid fa-star{% else %}fa-regular fa-star{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        <span class="review-date">{{ review.created_at|date:"d M Y" }}</span>
+                    </div>
+                    {% if review.comment %}
+                        <p class="review-comment">{{ review.comment }}</p>
+                    {% endif %}
+                </article>
+                {% empty %}
+                <div class="empty-state-box">
+                    <i class="fa-solid fa-comments"></i>
+                    <p>No ratings yet.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

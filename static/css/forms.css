@@ -1,0 +1,34 @@
+/* ================= BUTTONS ================= */
+
+.custom-btn{
+    background:var(--accent);
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:12px 28px;
+}
+
+.custom-btn:hover{
+    background:#701B28;
+    transform: scale(1.05);
+}
+
+/* ================= INPUTS ================= */
+
+.form-control{
+    background:#F7F3EE;
+    border:none;
+    border-radius:12px;
+    padding:14px;
+}
+
+.form-control:focus{
+    border:1px solid var(--primary);
+    background:white;
+    box-shadow:none;
+}
+
+.input-group-text{
+    background:#F4EFE8;
+    border:none;
+}

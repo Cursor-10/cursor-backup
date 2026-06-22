@@ -1,0 +1,86 @@
+
+/* ================= GLOBAL ================= */
+
+body{
+    font-family:'Cairo', sans-serif;
+    background:#FAF7F2;
+    color:#2E2E2E;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+a{
+    text-decoration:none;
+}
+
+*{
+    transition: all 0.2s ease-in-out;
+}
+
+/* ================= COLORS ================= */
+
+:root{
+    --primary:#1F4D3A;
+    --primary-light:#2E6B52;
+    --primary-dark:#17392B;
+    --accent:#8B2332;
+    --cream:#FAF7F2;
+    --light:#F4EFE8;
+    --text:#2E2E2E;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    background:white !important;
+}
+
+.logo-text{
+    color:var(--accent) !important;
+    font-size:30px;
+    font-weight:700;
+}
+
+.nav-link{
+    font-weight:600;
+    color:var(--text) !important;
+}
+
+.nav-link:hover{
+    color:var(--accent) !important;
+}
+
+.nav-icon{ color:var(--text); }
+.nav-icon:hover{ color:var(--accent); }
+
+/* ================= FOOTER ================= */
+
+.footer-section{
+    background:#1E1E1E;
+    color:#f5f5f5;
+}
+
+.footer-links a{
+    color:#ccc;
+}
+
+.footer-links a:hover{
+    color:white;
+}
+
+.small-footer-text{
+    color:#aaa;
+}
+
+/* ================= SCROLL ================= */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--primary);
+}
+

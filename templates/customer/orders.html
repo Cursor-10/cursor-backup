@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/order.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="orders-page">
+    <div class="page-header">
+        <div>
+            <h1>My Orders</h1>
+            <p>Track all your purchases in one place.</p>
+        </div>
+    </div>
+
+    <div class="stats-grid mb-4">
+        <div class="stat-card">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3>{{ total_orders }}</h3>
+            <span>Total Orders</span>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-clock"></i>
+            <h3>{{ pending_orders }}</h3>
+            <span>Pending</span>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>{{ completed_orders }}</h3>
+            <span>Completed</span>
+        </div>
+        <div class="stat-card">
+            <i class="fa-solid fa-xmark"></i>
+            <h3>{{ cancelled_orders }}</h3>
+            <span>Cancelled</span>
+        </div>
+    </div>
+
+    <div class="order-filters mb-4">
+        <a href="{% url 'orders:customer_orders' %}" class="filter-btn {% if not current_status %}active{% endif %}">All Orders</a>
+        <a href="?status=pending" class="filter-btn {% if current_status == 'pending' %}active{% endif %}">Pending</a>
+        <a href="?status=accepted" class="filter-btn {% if current_status == 'accepted' %}active{% endif %}">Accepted</a>
+        <a href="?status=processing" class="filter-btn {% if current_status == 'processing' %}active{% endif %}">Processing</a>
+        <a href="?status=completed" class="filter-btn {% if current_status == 'completed' %}active{% endif %}">Completed</a>
+        <a href="?status=cancelled" class="filter-btn {% if current_status == 'cancelled' %}active{% endif %}">Cancelled</a>
+    </div>
+
+    {% if orders %}
+    <div class="orders-grid">
+        {% for order in orders %}
+        <article class="order-card">
+            <div class="order-top">
+                <div>
+                    <small class="order-card-label">Order ID</small>
+                    <h3>#{{ order.id }}</h3>
+                </div>
+                <span class="status-badge {{ order.status }}">{{ order.get_status_display }}</span>
+            </div>
+
+            <div class="order-info">
+                <div>
+                    <small>Date</small>
+                    <p>{{ order.created_at|date:"M d, Y" }}</p>
+                </div>
+                <div>
+                    <small>Items</small>
+                    <p>{{ order.total_items }} Items</p>
+                </div>
+                <div>
+                    <small>Total Amount</small>
+                    <p>₪ {{ order.total_price|floatformat:2 }}</p>
+                </div>
+            </div>
+
+            <div class="order-footer">
+                <a href="{% url 'orders:customer_order_detail' order.id %}" class="details-btn">
+                    View Details
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-orders">
+        <i class="fa-solid fa-box-open"></i>
+        {% if current_status == "pending" %}
+        <h3>No Pending Orders</h3>
+        <p>You currently have no pending orders.</p>
+        {% elif current_status == "processing" %}
+        <h3>No Processing Orders</h3>
+        <p>There are no orders being processed right now.</p>
+        {% elif current_status == "accepted" %}
+        <h3>No Accepted Orders</h3>
+        <p>You currently have no accepted orders.</p>
+        {% elif current_status == "completed" %}
+        <h3>No Completed Orders</h3>
+        <p>You have not completed any orders yet.</p>
+        {% elif current_status == "cancelled" %}
+        <h3>No Cancelled Orders</h3>
+        <p>You have no cancelled orders.</p>
+        {% else %}
+        <h3>No Orders Yet</h3>
+        <p>Your purchases will appear here.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

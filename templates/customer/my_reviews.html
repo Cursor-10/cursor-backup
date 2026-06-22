@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/my_reviews.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="my-reviews-page">
+    <div class="container py-5">
+
+        <section class="reviews-header-card text-center mb-5">
+            <div class="reviews-header-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h1>My Reviews</h1>
+            <p>View and manage all your product and store reviews.</p>
+        </section>
+
+        <section class="summary-grid mb-5">
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-box"></i></div>
+                <h3>{{ product_reviews|length }}</h3>
+                <p>Product Reviews</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-store"></i></div>
+                <h3>{{ store_reviews|length }}</h3>
+                <p>Store Reviews</p>
+            </div>
+            <div class="summary-card">
+                <div class="summary-icon"><i class="fa-solid fa-star"></i></div>
+                <h3>{{ product_reviews.count|add:store_reviews.count }}</h3>
+                <p>Total Reviews</p>
+            </div>
+        </section>
+
+        <section class="reviews-section-panel mb-5">
+            <div class="section-panel-header">
+                <div>
+                    <span class="section-kicker">Products</span>
+                    <h3>Product Reviews</h3>
+                </div>
+            </div>
+
+            {% if product_reviews %}
+            <div class="review-cards-grid">
+                {% for review in product_reviews %}
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <a href="{% url 'products:product_detail' review.product.slug %}" class="review-product-link">
+                            {% if review.product.images.exists %}
+                                <img src="{{ review.product.images.first.image.url }}" alt="{{ review.product.name }}">
+                            {% else %}
+                                <img src="{% static 'images/no-image.png' %}" alt="No image">
+                            {% endif %}
+                            <div>
+                                <h5>{{ review.product.name }}</h5>
+                                <span>{{ review.created_at|date:"M d, Y" }}</span>
+                            </div>
+                        </a>
+                        <div class="review-rating-inline">
+                            {% for i in '12345' %}
+                                <i class="{% if forloop.counter <= review.rating %}fa-solid fa-star{% else %}fa-regular fa-star{% endif %}"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="review-comment-block">
+                        {% if review.comment %}
+                            <p>{{ review.comment }}</p>
+                        {% else %}
+                            <p class="review-empty-comment">No comment provided</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="review-card-footer">
+                        <div>
+                            {% if review.is_edited %}
+                                <span class="edited-badge">Edited</span>
+                            {% endif %}
+                        </div>
+                        <div class="review-actions">
+                            <a href="{% url 'interactions:edit_review' review.id %}" class="btn review-action-btn edit-btn">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </a>
+                            <a href="{% url 'interactions:delete_review' review.id %}" class="btn review-action-btn delete-btn">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state-card">
+                <i class="fa-solid fa-box-open"></i>
+                <h4>No Product Reviews Yet</h4>
+                <p>You haven't reviewed any products yet.</p>
+                <a href="{% url 'products:product_list' %}" class="btn profile-edit-btn">Browse Products</a>
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="reviews-section-panel">
+            <div class="section-panel-header">
+                <div>
+                    <span class="section-kicker">Stores</span>
+                    <h3>Store Reviews</h3>
+                </div>
+            </div>
+
+            {% if store_reviews %}
+            <div class="review-cards-grid">
+                {% for review in store_reviews %}
+                <article class="review-card">
+                    <div class="review-card-top">
+                        <a href="{% url 'accounts:store_profile' review.seller.id %}" class="review-product-link">
+                            {% if review.seller.user.profile_image %}
+                                <img src="{{ review.seller.user.profile_image.url }}" alt="{{ review.seller.store_name }}">
+                            {% else %}
+                                <img src="{% static 'images/default-store.png' %}" alt="{{ review.seller.store_name }}">
+                            {% endif %}
+                            <div>
+                                <h5>{{ review.seller.store_name }}</h5>
+                                <span>{{ review.created_at|date:"M d, Y" }}</span>
+                            </div>
+                        </a>
+                        <div class="review-rating-inline">
+                            {% for i in '12345' %}
+                                <i class="{% if forloop.counter <= review.rating %}fa-solid fa-star{% else %}fa-regular fa-star{% endif %}"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="review-card-footer">
+                        <div>
+                            {% if review.is_edited %}
+                                <span class="edited-badge">Edited</span>
+                            {% endif %}
+                        </div>
+                        <div class="review-actions">
+                            <a href="{% url 'interactions:edit_store_review' review.id %}" class="btn review-action-btn edit-btn">
+                                <i class="fa-solid fa-pen"></i> Edit
+                            </a>
+                            <a href="{% url 'interactions:delete_store_review' review.id %}" class="btn review-action-btn delete-btn">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state-card store-empty-card">
+                <i class="fa-solid fa-store"></i>
+                <h4>No Store Reviews Yet</h4>
+                <p>You haven't reviewed any stores yet.</p>
+            </div>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

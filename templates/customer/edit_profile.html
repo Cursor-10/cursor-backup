@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/edit_profile.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="edit-profile-page">
+    <div class="container py-5">
+        <div class="edit-profile-card">
+            <div class="edit-profile-header text-center mb-4">
+                <span class="section-kicker">Account</span>
+                <h2>Edit Profile</h2>
+                <p>Manage your account information</p>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="profile-image-panel">
+                    {% if request.user.profile_image %}
+                        <img src="{{ request.user.profile_image.url }}"
+                             alt="{{ request.user.username }}"
+                             class="edit-avatar-image">
+                    {% else %}
+                        <div class="edit-avatar-circle">
+                            {{ request.user.username|first|upper }}
+                        </div>
+                    {% endif %}
+                    <div class="upload-field">
+                        <label for="profile_image" class="form-label">Profile Image</label>
+                        <input type="file"
+                               name="profile_image"
+                               id="profile_image"
+                               class="form-control"
+                               accept="image/*">
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="form-section-card">
+                            <div class="section-card-title">
+                                <i class="fa-solid fa-user"></i>
+                                <span>Account Information</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control" value="{{ request.user.username }}">
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" name="phone_number" class="form-control" value="{{ request.user.phone_number }}">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="form-section-card password-section-card">
+                            <div class="section-card-title">
+                                <i class="fa-solid fa-lock"></i>
+                                <span>Change Password</span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Current Password</label>
+                                {{ password_form.old_password }}
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">New Password</label>
+                                {{ password_form.new_password1 }}
+                            </div>
+                            <div class="mb-0">
+                                <label class="form-label">Confirm Password</label>
+                                {{ password_form.new_password2 }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn save-btn">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>
+                        Save Changes
+                    </button>
+                    <a href="{% url 'accounts:customer_profile' %}" class="btn cancel-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

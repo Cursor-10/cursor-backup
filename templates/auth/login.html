@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+{% block content %}
+
+<section class="login-section">
+
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center min-vh-100">
+
+            <div class="col-md-6 col-lg-5">
+
+                <div class="login-card">
+
+                    <h2 class="text-center mb-4">
+                        Welcome Back
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        Login to continue
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Username / Email -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Username or Email</label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa fa-user"></i>
+                                </span>
+
+                                <input type="text"
+                                       name="username"
+                                       class="form-control"
+                                       placeholder="Enter username or email"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+
+                            <label class="form-label">Password</label>
+
+                            <div class="input-group">
+
+                                <span class="input-group-text">
+                                    <i class="fa fa-lock"></i>
+                                </span>
+
+                                <input type="password"
+                                       name="password"
+                                       class="form-control"
+                                       placeholder="Enter password"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Button -->
+                        <div class="d-grid mt-4">
+                            <button type="submit"
+                                    class="btn custom-btn">
+                                Login
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <!-- Register Links -->
+                    <div class="text-center mt-4">
+
+                        <p class="mb-1">
+                            Don’t have an account?
+                        </p>
+
+                        <a href="{% url 'accounts:register_customer' %}" class="register-link">
+                            Register as Customer
+                        </a>
+
+                        <span class="mx-2">|</span>
+
+                        <a href="{% url 'accounts:register_seller' %}" class="register-link">
+                            Register as Seller
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

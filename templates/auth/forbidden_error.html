@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/error.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="error-section">
+
+    <div class="container d-flex justify-content-center align-items-center">
+
+        <div class="error-wrapper text-center">
+
+            <!-- Big Number -->
+            <div class="error-number">403</div>
+
+            <!-- Icon -->
+            <div class="error-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <!-- Message -->
+            <h2 class="error-title">
+                Oops! Access Restricted
+            </h2>
+
+            <p class="error-text">
+                Looks like this page is not available for you.
+                But don’t worry — let’s get you back on track ✨
+            </p>
+
+            <!-- Buttons -->
+            <div class="error-actions">
+
+                <a href="{% url 'accounts:home' %}" class="btn custom-btn">
+                    Go Home
+                </a>
+
+                {% if request.user.is_customer %}
+                <a href="{% url 'accounts:customer_home' %}" class="btn btn-outline-custom">
+                    My Account
+                </a>
+                {% endif %}
+
+                {% if request.user.is_seller %}
+                <a href="{% url 'accounts:seller_dashboard' %}" class="btn btn-outline-custom">
+                    Dashboard
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

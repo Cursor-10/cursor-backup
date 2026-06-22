@@ -1,0 +1,219 @@
+/* .seller-profile-section{
+    background:#FAF7F2;
+    min-height:100vh;
+    padding:50px 0;
+}
+ 
+/* CARD */
+.profile-card{
+    border:none;
+    border-radius:24px;
+    background:#fff;
+    box-shadow:0 6px 20px rgba(0,0,0,.07);
+    overflow:hidden;
+}
+ 
+/* HEADER */
+.profile-header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:25px;
+    border-bottom:1px solid #eee;
+}
+ 
+/* IMAGE */
+.profile-image{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:18px;
+    border:3px solid #1F4D3A;
+}
+ 
+/* STORE NAME */
+.store-name{
+    color:#1F4D3A;
+    font-weight:800;
+    margin-bottom:6px;
+    font-size:24px;
+}
+ 
+/* BADGE */
+.business-badge{
+    display:inline-block;
+    background:#1F4D3A;
+    color:white;
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:13px;
+}
+ 
+/* INFO BOX */
+.info-box{
+    background:#fff;
+    border-left:4px solid #8B2332;
+    border-radius:16px;
+    padding:18px 20px;
+    margin-bottom:18px;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+    transition:.2s ease;
+}
+ 
+.info-box:hover{
+    transform:translateY(-2px);
+    box-shadow:0 6px 16px rgba(0,0,0,.08);
+}
+ 
+/* TITLES */
+.info-box h4{
+    color:#1F4D3A;
+    margin-bottom:12px;
+    font-weight:700;
+    font-size:17px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+ 
+/* TEXT */
+.info-box p{
+    margin-bottom:8px;
+    color:#444;
+    font-size:14.5px;
+    line-height:1.6;
+}
+ 
+/* BUTTON */
+.custom-btn{
+    display:inline-block;
+    background:#8B2332;
+    color:white;
+    text-decoration:none;
+    padding:12px 30px;
+    border-radius:40px;
+    font-weight:600;
+    transition:.3s ease;
+    box-shadow:0 4px 12px rgba(139,35,50,.2);
+}
+ 
+.custom-btn:hover{
+    background:#6d1b28;
+    transform:translateY(-2px);
+    color:white;
+}
+ 
+/* BREADCRUMB */
+.breadcrumb-item a{
+    color:#1F4D3A;
+    text-decoration:none;
+    font-weight:500;
+}
+ 
+.breadcrumb{
+    background:transparent;
+}
+ 
+/* MOBILE */
+@media(max-width:768px){
+ 
+    .profile-header{
+        flex-direction:column;
+        text-align:center;
+    }
+ 
+    .profile-image{
+        width:100px;
+        height:100px;
+    }
+ 
+    .store-name{
+        font-size:22px;
+    }
+}
+ 
+
+
+
+/* SELLER STATS */
+.seller-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin:25px 0;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:18px;
+    padding:18px 15px;
+    text-align:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+    border-top:4px solid #1F4D3A;
+    transition:.3s ease;
+}
+
+.stat-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.stat-top{
+    width:50px;
+    height:50px;
+    margin:0 auto 12px;
+    border-radius:50%;
+    background:rgba(31,77,58,.1);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.stat-top i{
+    color:#1F4D3A;
+    font-size:20px;
+}
+
+.stat-title{
+    display:block;
+    color:#666;
+    font-size:13px;
+    margin-bottom:8px;
+    font-weight:500;
+}
+
+.stat-card h3{
+    color:#8B2332;
+    font-size:24px;
+    font-weight:800;
+    margin:0;
+}
+
+
+.stat-card{
+    background:linear-gradient(
+        135deg,
+        rgba(31,77,58,.03),
+        rgba(139,35,50,.03)
+    );
+} */
+
+.profile-card {
+    border-radius: 18px;
+}
+
+.stat-card {
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.store-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+}

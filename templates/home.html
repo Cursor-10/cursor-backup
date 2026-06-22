@@ -1,0 +1,441 @@
+{% extends "base.html" %}
+{% load static %}
+{% block extra_css %}
+ <link rel="stylesheet" href="{% static 'css/home.css' %}"> 
+
+
+{% endblock %}
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center min-vh-100">
+
+            <div class="col-lg-6">
+
+                <h1 class="hero-title">
+                    From Palestinian Hands
+                    To Every Home
+                </h1>
+
+                <p class="hero-text">
+                    Discover handmade Palestinian products
+                    crafted with love, heritage, and creativity.
+                    Support local artisans and small businesses.
+                </p>
+
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+
+                    <a href="{% url 'products:product_list' %}"
+                       class="btn custom-btn btn-lg">
+
+                        Shop Now
+                    </a>
+
+                    <a href="#about"
+                       class="btn btn-outline-dark btn-lg rounded-pill px-4">
+
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+                <img src="{% static 'images/hero.jpg' %}"
+                     class="img-fluid hero-image"
+                     alt="Hero">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= STATS ================= -->
+
+<section class="stats-section py-5">
+
+    <div class="container">
+
+        <div class="row g-4 text-center">
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-store"></i>
+
+                    <h3>{{ sellers_count }}+</h3>
+
+                    <p>Local Sellers</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-box"></i>
+
+                    <h3>{{ products_count }}+</h3>
+
+                    <p>Products</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <h3>{{ customers_count }}+</h3>
+
+                    <p>Customers</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <h3>{{ orders_count }}+</h3>
+
+                    <p>Orders</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about" class="py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-6">
+
+                <img src="{% static 'images/about.jpg' %}"
+                     class="img-fluid about-image"
+                     alt="About">
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <h2 class="section-title">
+                    Who We Are
+                </h2>
+
+                <p class="section-text">
+
+                    AyadiShop is a digital marketplace
+                    created to support Palestinian artisans,
+                    home-based businesses, and handmade
+                    creators.
+
+                    Our platform helps local sellers grow
+                    digitally while preserving Palestinian
+                    heritage and traditional crafts.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= MISSION ================= -->
+
+<section class="mission-section py-5">
+
+    <div class="container text-center">
+
+        <h2 class="section-title">
+            Our Mission
+        </h2>
+
+        <p class="mission-text mx-auto">
+
+            Our mission is to empower small businesses
+            and artisans through a secure and modern
+            e-commerce platform that connects creators
+            with customers in Palestine and beyond.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= VALUES ================= -->
+
+<section id="values" class="py-5 bg-light-custom">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="section-title">
+                Our Values
+            </h2>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="value-card">
+
+                    <i class="fa-solid fa-handshake"></i>
+
+                    <h4>Trust</h4>
+
+                    <p>
+                        Secure and easy shopping experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="value-card">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <h4>Support</h4>
+
+                    <p>
+                        Helping local businesses grow online.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="value-card">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <h4>Community</h4>
+
+                    <p>
+                        Connecting artisans with customers.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="value-card">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h4>Quality</h4>
+
+                    <p>
+                        Authentic handmade products with care.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= SUPPORT US ================= -->
+
+<section class="support-section py-5">
+
+    <div class="container text-center">
+
+        <h2 class="section-title">
+            Why Support Us?
+        </h2>
+
+        <p class="mission-text mx-auto">
+
+            Every purchase supports Palestinian families,
+            artisans, and small business owners while helping
+            preserve traditional handmade crafts and culture.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="py-5">
+
+<div class="container">
+
+    <div class="text-center mb-5">
+
+        <span class="contact-badge">
+            Get In Touch
+        </span>
+
+        <h2 class="section-title mt-3">
+            Contact Us
+        </h2>
+
+        <p class="contact-subtitle">
+            Have questions or suggestions? We'd love to hear from you.
+        </p>
+
+    </div>
+
+    <div class="row g-4 align-items-stretch">
+
+        <!-- Contact Info -->
+
+        <div class="col-lg-5">
+
+            <div class="contact-info-card">
+
+                <h3 class="mb-4">
+                    Let's Talk
+                </h3>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+
+                    <div>
+                        <h6>Email</h6>
+                        <p>info@ayadishop.com</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+
+                    <div>
+                        <h6>Phone</h6>
+                        <p>+970 59 123 4567</p>
+                    </div>
+
+                </div>
+
+                <div class="contact-item">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <h6>Location</h6>
+                        <p>Ramallah, Palestine</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Contact Form -->
+
+        <div class="col-lg-7">
+
+            <div class="contact-form-card">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success auto-hide-message">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            {{ form.name }}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            {{ form.email }}
+                        </div>
+
+                    </div>
+                    {% comment %} 
+                    <div class="mb-3">
+                        {{ form.subject }}
+                    </div> {% endcomment %}
+
+                    <div class="mb-3">
+                        {{ form.message }}
+                    </div>
+
+                    <button type="submit"
+                            class="btn custom-btn">
+
+                        Send Message
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<section id="contact" class="py-5">
+
+
+
+{% endblock %}

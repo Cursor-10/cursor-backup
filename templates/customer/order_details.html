@@ -1,0 +1,302 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet"
+      href="{% static 'css/customer/order_details.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="page-header mb-4">
+
+        <div>
+
+            <a href="{% url 'orders:customer_orders' %}"
+               class="back-link">
+
+                <i class="fa-solid fa-arrow-left me-2"></i>
+                Back to Orders
+
+            </a>
+
+            <h1 class="page-title mt-3">
+                Order Details
+            </h1>
+
+            <p class="text-muted">
+                View products, totals, and order information.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Order Summary -->
+    <div class="section-box mb-4">
+
+        <h4 class="section-title">
+            Order Summary
+        </h4>
+
+        <div class="order-summary">
+
+            <div class="summary-item">
+                <div class="summary-label">
+                    Order ID
+                </div>
+
+                <div class="summary-value">
+                    #{{ order.id }}
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">
+                    Order Date
+                </div>
+
+                <div class="summary-value">
+                    {{ order.created_at|date:"F d, Y" }}
+                </div>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">
+                    Status
+                </div>
+
+                <span class="status-pill {{ order.status }}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+
+            <div class="summary-item">
+                <div class="summary-label">
+                    Products
+                </div>
+
+                <div class="summary-value">
+                    {{ order.total_items }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% for seller_order in order.seller_orders.all %}
+
+    <!-- Seller Card -->
+    <div class="section-box mb-4">
+
+        <div class="seller-header mb-4">
+
+            <div>
+
+                <i class="fa-solid fa-store"></i>
+
+                <a href="{% url 'accounts:store_profile' seller_order.seller.id %}"
+                   class="product-link">
+
+                    {{ seller_order.seller.store_name }}
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+
+                    <tr>
+                        <th>Product</th>
+                        
+                        <th>product</th>
+                        <th> category</th>
+                        <th> quantity <th>
+                        <th >Price</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in seller_order.items.all %}
+
+                    <tr>
+
+                        <td>
+
+                            <div class="product-cell d-flex align-items-center gap-3">
+
+                                <a href="{% url 'products:product_detail' item.product.slug %}">
+
+                                    {% if item.product.images.first %}
+
+                                    <img src="{{ item.product.images.first.image.url }}"
+                                         class="product-img">
+
+                                    {% endif %}
+
+                                </a>
+
+                            </td>
+                            <td>
+                                <div class="product-info">
+
+    <a href="{% url 'products:product_detail' item.product.slug %}"
+       class="product-link product-name">
+
+        {{ item.product.name }}
+
+    </a>
+</td>
+<td>
+    {% if item.product.category %}
+    <div class="product-category">
+
+        {{ item.product.category.name }}
+
+    </div>
+    {% endif %}
+</td>
+<td>
+
+    <div class="product-quantity">
+
+        Quantity: {{ item.quantity }}
+
+    </div>
+</td>
+</div>
+
+                            </div>
+
+                        </td>
+
+
+                        <td class="text-end">
+
+                            ₪{{ item.total_price|floatformat:2 }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Seller Totals -->
+        <div class="totals-box mt-4">
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <span>
+                    ₪ {{ seller_order.subtotal|floatformat:2 }}
+                </span>
+
+            </div>
+
+
+            {% if seller_order.delivery_free %}
+
+            <div class="summary-row">
+
+                <span>Delivery Free</span>
+
+                <span>
+                    ₪ {{ seller_order.delivery_free|floatformat:2 }}
+                </span>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="summary-row total-row">
+
+                <span>Seller Total</span>
+
+                <span>
+                    ₪{{ seller_order.total_price|floatformat:2 }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+
+    <!-- Final Total -->
+    <div class="section-box mb-4">
+
+        <h4 class="section-title">
+            Order Total
+        </h4>
+
+        <div class="summary-row total-row">
+
+            <span>Total Amount</span>
+
+            <span>
+                ₪ {{ order.total_amount|floatformat:2 }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Actions -->
+    {% if order.can_cancel %}
+
+    <div class="section-box">
+
+        <h4 class="section-title">
+            Order Actions
+        </h4>
+
+        <form method="POST"
+              action="{% url 'orders:cancel_order' order.id %}">
+
+            {% csrf_token %}
+
+            <button class="btn btn-danger px-4">
+
+                <i class="fa-solid fa-xmark me-2"></i>
+
+                Cancel Order
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

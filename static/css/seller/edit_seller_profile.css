@@ -1,0 +1,167 @@
+/* ================= PAGE ================= */
+
+.edit-profile-section{
+    padding:80px 0;
+    background:var(--cream);
+    min-height:100vh;
+}
+
+/* ================= HEADER ================= */
+
+.page-title{
+    color:var(--primary);
+    font-size:48px;
+    font-weight:700;
+}
+
+.page-subtitle{
+    color:#666;
+    font-size:18px;
+}
+
+/* ================= BREADCRUMB ================= */
+
+.breadcrumb{
+    background:white;
+    padding:15px 20px;
+    border-radius:15px;
+}
+
+.breadcrumb a{
+    color:var(--primary);
+    font-weight:600;
+}
+
+.breadcrumb-item.active{
+    color:var(--accent);
+}
+
+/* ================= CARDS ================= */
+
+.edit-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.card-title{
+    color:var(--primary);
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:25px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.card-title i{
+    color:var(--accent);
+}
+
+/* ================= FORM ================= */
+
+.form-label{
+    font-weight:600;
+    margin-bottom:8px;
+    color:var(--text);
+}
+
+.form-control,
+.form-select{
+    background:#F7F3EE;
+    border:none;
+    border-radius:12px;
+    padding:12px 15px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    box-shadow:none;
+    border:2px solid var(--primary-light);
+    background:white;
+}
+
+/* ================= FILE INPUT ================= */
+
+input[type="file"]{
+    width:100%;
+    background:#F7F3EE;
+    border-radius:12px;
+    padding:12px;
+}
+
+/* ================= TEXTAREA ================= */
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.action-buttons{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    margin-top:20px;
+}
+
+/* SAVE BUTTON */
+
+.save-btn{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.save-btn:hover{
+    background:var(--primary-dark);
+    transform:translateY(-2px);
+}
+
+/* CANCEL BUTTON */
+
+.cancel-btn{
+    text-decoration:none;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    padding:12px 30px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.cancel-btn:hover{
+    background:var(--accent);
+    color:white;
+}
+
+/* ================= DISABLED INPUT ================= */
+
+input:disabled{
+    background:#ececec;
+    color:#777;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .page-title{
+        font-size:34px;
+    }
+
+    .action-buttons{
+        flex-direction:column;
+    }
+
+    .save-btn,
+    .cancel-btn{
+        width:100%;
+        text-align:center;
+    }
+}

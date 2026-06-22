@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/customer/store_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="store-list-page">
+    <div class="container py-5">
+
+        <div class="store-list-header text-center mb-5">
+            <span class="store-list-kicker">Discover</span>
+            <h1>Explore Stores</h1>
+            <p>Discover local handmade stores and support small businesses.</p>
+        </div>
+
+        {% if stores %}
+        <div class="row g-4">
+            {% for store in stores %}
+            <div class="col-sm-6 col-lg-4">
+                <article class="store-card">
+                    <div class="store-card-media">
+                        {% if store.user.profile_image %}
+                            <img src="{{ store.user.profile_image.url }}"
+                                 alt="{{ store.store_name }}"
+                                 class="store-card-image">
+                        {% else %}
+                            <div class="store-card-avatar">
+                                <i class="fa-solid fa-store"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="store-card-body">
+                        {% if store.business_type %}
+                        <span class="store-type-badge">{{ store.business_type }}</span>
+                        {% endif %}
+
+                        <h3>{{ store.store_name }}</h3>
+
+                        {% if store.store_description %}
+                        <p>{{ store.store_description }}</p>
+                        {% endif %}
+
+                        <div class="store-rating-row">
+                            <span class="store-rating-pill">
+                                <i class="fa-solid fa-star"></i>
+                                <span>{{ store.average_rating }}</span>
+                            </span>
+                            <span class="store-review-count">({{ store.reviews_count }} reviews)</span>
+                        </div>
+
+                        <a href="{% url 'accounts:store_profile' store.id %}" class="visit-store-btn">
+                            <i class="fa-solid fa-store"></i>
+                            <span>Visit Store</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state-card">
+            <div class="empty-state-icon">
+                <i class="fa-solid fa-store-slash"></i>
+            </div>
+            <h3>No Stores Available</h3>
+            <p>New handmade stores will appear here soon.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
